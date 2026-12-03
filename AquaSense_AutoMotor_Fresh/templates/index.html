@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSense | Automatic Water Tank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="background"></div>
+
+<header>
+    <div class="logo">A</div>
+    <div>
+        <div class="brand">AQUA<span>SENSE</span></div>
+        <div class="subtitle">AUTOMATIC WATER MANAGEMENT SYSTEM</div>
+    </div>
+
+    <div class="live">
+        <span></span> LIVE SYSTEM
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <div class="tag">SMART TANK CONTROLLER</div>
+            <h1>Automatic<br><span>Water Management</span></h1>
+            <p>
+                The system automatically starts the motor when the tank is low,
+                fills the tank through a live animation, and stops the motor
+                at your selected fill limit.
+            </p>
+        </div>
+
+        <div class="hero-icon">
+            <div class="pulse"></div>
+            <div class="water-drop">💧</div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <small>WATER LEVEL</small>
+            <strong id="level">--%</strong>
+            <span id="litres">-- L</span>
+        </div>
+
+        <div class="card">
+            <small>MOTOR STATUS</small>
+            <strong id="motor">OFF</strong>
+            <span id="motorText">Waiting for low level</span>
+        </div>
+
+        <div class="card">
+            <small>TANK CAPACITY</small>
+            <strong>1000</strong>
+            <span>Litres</span>
+        </div>
+
+        <div class="card">
+            <small>CONTROL MODE</small>
+            <strong>AUTO</strong>
+            <span>Automatic protection</span>
+        </div>
+    </section>
+
+    <section class="dashboard">
+
+        <!-- TANK -->
+        <div class="panel tank-panel">
+            <div class="panel-title">
+                <div>
+                    <small>LIVE VISUALIZATION</small>
+                    <h2>Smart Water Tank</h2>
+                </div>
+                <div id="tankBadge" class="badge normal">NORMAL</div>
+            </div>
+
+            <div class="tank-area">
+
+                <div class="tank-scale">
+                    <span>100%</span>
+                    <span>75%</span>
+                    <span>50%</span>
+                    <span>25%</span>
+                    <span>0%</span>
+                </div>
+
+                <div class="tank">
+                    <div class="tank-glass"></div>
+
+                    <div id="water" class="water">
+                        <div class="wave wave1"></div>
+                        <div class="wave wave2"></div>
+                        <div class="bubbles">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+
+                    <div class="tank-frame left"></div>
+                    <div class="tank-frame right"></div>
+                    <div class="tank-top"></div>
+
+                    <div class="water-label">
+                        <strong id="tankPercent">--%</strong>
+                        <small>WATER LEVEL</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tank-message" id="tankMessage">
+                Monitoring water level...
+            </div>
+        </div>
+
+        <!-- CONTROL -->
+        <div class="panel control-panel">
+            <div class="panel-title">
+                <div>
+                    <small>AUTOMATIC CONTROLLER</small>
+                    <h2>Motor Logic</h2>
+                </div>
+            </div>
+
+            <div class="motor-display" id="motorDisplay">
+                <div class="motor-ring">
+                    <div class="motor-core">M</div>
+                </div>
+                <div class="motor-label" id="motorLabel">MOTOR OFF</div>
+            </div>
+
+            <div class="logic-box">
+                <div class="logic-row">
+                    <span>Water ≤ {{ low_limit }}%</span>
+                    <b class="start">MOTOR ON</b>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="logic-row">
+                    <span>Water fills</span>
+                    <b class="fill">FILLING</b>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="logic-row">
+                    <span id="logicFullLimit">Water = {{ full_limit }}%</span>
+                    <b class="stop">MOTOR OFF</b>
+                </div>
+            </div>
+
+            <div class="limit-control">
+                <div class="limit-heading">
+                    <label for="fullLimitInput">Tank fill limit</label>
+                    <output id="fullLimitValue" for="fullLimitInput">{{ full_limit }}%</output>
+                </div>
+                <input id="fullLimitInput" type="range" min="{{ low_limit + 1 }}" max="100" step="1" value="{{ full_limit }}" oninput="previewLimit(this.value)">
+                <button class="save-limit-btn" type="button" onclick="saveLimit()">SAVE FILL LIMIT</button>
+            </div>
+
+            <button class="reset-btn" onclick="resetTank()">↻ RESET DEMO</button>
+            <button class="manual-btn" onclick="toggleManual()">MANUAL MOTOR</button>
+            <button class="auto-btn" onclick="enableAuto()">RETURN TO AUTO</button>
+        </div>
+
+    </section>
+
+    <!-- PROCESS -->
+    <section class="panel process">
+        <div class="panel-title">
+            <div>
+                <small>SYSTEM OPERATION</small>
+                <h2>How the automation works</h2>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div>💧</div>
+                <b>1. Monitor</b>
+                <span>System continuously checks tank level.</span>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="step">
+                <div>⚠️</div>
+                <b>2. Detect Low</b>
+                <span>When water reaches 20%, motor starts.</span>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="step active-step">
+                <div>⚡</div>
+                <b>3. Fill</b>
+                <span>Motor runs and water animation rises.</span>
+            </div>
+
+            <div class="connector">→</div>
+
+            <div class="step">
+                <div>🛑</div>
+                <b>4. Full</b>
+                <span id="fullLimitStep">At {{ full_limit }}%, motor automatically stops.</span>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div id="notification"></div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
