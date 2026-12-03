@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Issue & returns{% endblock %}
+{% block breadcrumb %}Issue &amp; returns{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><div class="eyebrow">CIRCULATION DESK</div><h1>Issue &amp; returns</h1><p>Track book lending, due dates and completed returns.</p></div><a class="btn btn-primary" href="{{ url_for('main.loan_new') }}"><span>＋</span> Issue a book</a></div>
+<section class="panel list-panel"><div class="panel-toolbar"><div><h2>Circulation register <span class="count-bubble">{{ loans|length }}</span></h2><p>Current and historical transactions</p></div><form class="search-form" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search book, member, ISBN..."><button type="submit">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>BOOK &amp; MEMBER</th><th>ISSUE DATE</th><th>DUE DATE</th><th>RETURN DATE</th><th>STATUS</th><th class="align-right">ACTION</th></tr></thead><tbody>
+{% for loan in loans %}<tr><td><div class="primary-cell">{{ loan.book_title }}</div><div class="secondary-cell">{{ loan.member_name }}</div></td><td>{{ loan.issue_date|date_label }}</td><td>{{ loan.due_date|date_label }}</td><td>{{ loan.return_date|date_label }}</td><td><span class="status status-{{ loan|loan_status|lower }}">{{ loan|loan_status }}</span></td><td class="align-right">{% if not loan.return_date %}<form method="post" action="{{ url_for('main.loan_return', loan_id=loan.id) }}" class="inline-form" data-confirm="Mark this book as returned today?"><button class="btn btn-small btn-light" type="submit">Mark returned</button></form>{% else %}<span class="muted">Completed</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty-cell">No transactions found. Use “Issue a book” to create the first record.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

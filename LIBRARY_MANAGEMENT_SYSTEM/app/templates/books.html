@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Book catalogue{% endblock %}
+{% block breadcrumb %}Book catalogue{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><div class="eyebrow">COLLECTION MANAGEMENT</div><h1>Book catalogue</h1><p>Manage titles, authors and the number of copies available.</p></div><a class="btn btn-primary" href="{{ url_for('main.book_new') }}"><span>＋</span> Add new book</a></div>
+<section class="panel list-panel"><div class="panel-toolbar"><div><h2>All books <span class="count-bubble">{{ books|length }}</span></h2><p>Your library collection at a glance</p></div><form class="search-form" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search title, author, ISBN..."><button type="submit">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>ISBN</th><th>CATEGORY</th><th>COPIES</th><th>AVAILABILITY</th><th class="align-right">ACTIONS</th></tr></thead><tbody>
+{% for book in books %}<tr><td><div class="book-title-cell"><span class="book-cover">▤</span><span><strong>{{ book.title }}</strong><small>{{ book.author }}</small></span></div></td><td class="mono">{{ book.isbn }}</td><td><span class="category-tag">{{ book.category }}</span></td><td>{{ book.total_copies }}</td><td><div class="availability"><div class="availability-track"><span style="width: {{ (book.available_copies / book.total_copies * 100)|round|int }}%"></span></div><small>{{ book.available_copies }} of {{ book.total_copies }}</small></div></td><td class="align-right action-cell"><a class="icon-action" title="Edit book" href="{{ url_for('main.book_edit', book_id=book.id) }}">✎</a><form method="post" action="{{ url_for('main.book_delete', book_id=book.id) }}" class="inline-form" data-confirm="Remove this book from the catalogue?"><button class="icon-action danger" title="Delete book" type="submit">⌫</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty-cell">No books match this search. <a href="{{ url_for('main.book_new') }}">Add a book</a>.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

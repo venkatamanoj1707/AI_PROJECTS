@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block breadcrumb %}Reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">LIBRARY INSIGHTS</div><h1>Reports &amp; summary</h1><p>A quick summary of catalogue availability and circulation activity.</p></div>
+<div class="report-summary"><article><span>AVAILABLE COPIES</span><strong>{{ totals.available }}</strong><small>Ready to be issued</small></article><article><span>BOOKS ON LOAN</span><strong>{{ totals.issued }}</strong><small>Awaiting return</small></article><article><span>RETURNED</span><strong>{{ totals.returned }}</strong><small>Completed transactions</small></article><article><span>OVERDUE</span><strong class="overdue-number">{{ totals.overdue }}</strong><small>Past the due date</small></article></div>
+<section class="panel list-panel report-panel"><div class="panel-heading"><div><h2>Collection by category</h2><p>Number of titles and total copies in each subject area</p></div></div><div class="table-wrap"><table><thead><tr><th>CATEGORY</th><th>TITLES</th><th>TOTAL COPIES</th></tr></thead><tbody>{% for item in categories %}<tr><td><span class="category-tag">{{ item.category }}</span></td><td>{{ item.titles }}</td><td>{{ item.copies }}</td></tr>{% else %}<tr><td colspan="3" class="empty-cell">There is no catalogue data to report.</td></tr>{% endfor %}</tbody></table></div></section>
+<div class="report-note"><span>ⓘ</span> Report values are calculated directly from the local SQLite database when this page is opened.</div>
+{% endblock %}

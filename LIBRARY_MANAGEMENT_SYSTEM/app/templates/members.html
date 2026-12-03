@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Members{% endblock %}
+{% block breadcrumb %}Members{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><div class="eyebrow">COMMUNITY DIRECTORY</div><h1>Library members</h1><p>Maintain member profiles and contact information.</p></div><a class="btn btn-primary" href="{{ url_for('main.member_new') }}"><span>＋</span> Register member</a></div>
+<section class="panel list-panel"><div class="panel-toolbar"><div><h2>Member directory <span class="count-bubble">{{ members|length }}</span></h2><p>Registered readers and their departments</p></div><form class="search-form" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search name, email, department..."><button type="submit">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>EMAIL</th><th>PHONE</th><th>DEPARTMENT</th><th class="align-right">ACTIONS</th></tr></thead><tbody>
+{% for member in members %}<tr><td><div class="member-cell"><span class="member-avatar">{{ member.name[:1]|upper }}</span><strong>{{ member.name }}</strong></div></td><td>{{ member.email }}</td><td>{{ member.phone }}</td><td><span class="category-tag">{{ member.department }}</span></td><td class="align-right action-cell"><a class="icon-action" title="Edit member" href="{{ url_for('main.member_edit', member_id=member.id) }}">✎</a><form method="post" action="{{ url_for('main.member_delete', member_id=member.id) }}" class="inline-form" data-confirm="Delete this member record?"><button class="icon-action danger" title="Delete member" type="submit">⌫</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="empty-cell">No member records found. <a href="{{ url_for('main.member_new') }}">Register a member</a>.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

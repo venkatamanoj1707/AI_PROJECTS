@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Issue a book{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('main.loans') }}">Issue &amp; returns</a> <span>/</span> New issue{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">CIRCULATION DESK</div><h1>Issue a book</h1><p>Create a lending record for a registered member.</p></div>
+<section class="panel form-panel"><form method="post" class="data-form"><div class="form-section-title"><span class="section-number">01</span><div><strong>Issue details</strong><small>Select a book, member and expected return date</small></div></div><div class="form-grid">
+<label>Choose a book<select name="book_id" required><option value="">Select available book</option>{% for book in books %}<option value="{{ book.id }}" {% if request.form.get('book_id') == book.id|string %}selected{% endif %}>{{ book.title }} — {{ book.available_copies }} available</option>{% endfor %}</select></label>
+<label>Choose a member<select name="member_id" required><option value="">Select registered member</option>{% for member in members %}<option value="{{ member.id }}" {% if request.form.get('member_id') == member.id|string %}selected{% endif %}>{{ member.name }} ({{ member.department }})</option>{% endfor %}</select></label>
+<label class="short-field">Due date<input type="date" name="due_date" min="{{ default_due }}" required value="{{ request.form.get('due_date', default_due) }}"></label>
+</div>{% if not books %}<div class="inline-notice">There are no available books. Add books or record a return before creating an issue.</div>{% endif %}{% if not members %}<div class="inline-notice">There are no registered members. Register a member before creating an issue.</div>{% endif %}<div class="form-actions"><a class="btn btn-light" href="{{ url_for('main.loans') }}">Cancel</a><button class="btn btn-primary" type="submit" {% if not books or not members %}disabled{% endif %}>Confirm issue <span>→</span></button></div></form></section>
+{% endblock %}

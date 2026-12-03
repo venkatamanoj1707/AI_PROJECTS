@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading heading-row">
+  <div><div class="eyebrow">MONDAY — YOUR LIBRARY AT A GLANCE</div><h1>Good day, Librarian <span class="wave">✦</span></h1><p>Here is what is happening across your library today.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('main.loan_new') }}"><span>＋</span> Issue a book</a>
+</div>
+<div class="stat-grid">
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">BOOK COPIES</span><span class="stat-icon purple">▤</span></div><div class="stat-value">{{ stats.books }}</div><div class="stat-foot"><span class="stat-dot purple-dot"></span>{{ stats.titles }} unique titles in catalogue</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">REGISTERED MEMBERS</span><span class="stat-icon blue">♙</span></div><div class="stat-value">{{ stats.members }}</div><div class="stat-foot"><span class="stat-dot blue-dot"></span>Active member records</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">CURRENTLY ISSUED</span><span class="stat-icon orange">⇄</span></div><div class="stat-value">{{ stats.issued }}</div><div class="stat-foot"><span class="stat-dot orange-dot"></span>Books not yet returned</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">OVERDUE RETURNS</span><span class="stat-icon red">◷</span></div><div class="stat-value">{{ stats.overdue }}</div><div class="stat-foot"><span class="stat-dot red-dot"></span>Past their due date</div></article>
+</div>
+<div class="content-grid dashboard-grid">
+  <section class="panel activity-panel">
+    <div class="panel-heading"><div><h2>Recent circulation</h2><p>Latest book issue and return activity</p></div><a class="text-link" href="{{ url_for('main.loans') }}">View all <span>→</span></a></div>
+    <div class="table-wrap"><table><thead><tr><th>BOOK &amp; MEMBER</th><th>ISSUED ON</th><th>DUE DATE</th><th>STATUS</th></tr></thead><tbody>
+      {% for item in recent %}<tr><td><div class="primary-cell">{{ item.book_title }}</div><div class="secondary-cell">{{ item.member_name }}</div></td><td>{{ item.issue_date|date_label }}</td><td>{{ item.due_date|date_label }}</td><td><span class="status status-{{ item|loan_status|lower }}">{{ item|loan_status }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty-cell">No circulation activity yet. Issue your first book to get started.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <section class="panel stock-panel">
+    <div class="panel-heading"><div><h2>Low availability</h2><p>Titles with one or fewer copies left</p></div><span class="mini-pill">ATTENTION</span></div>
+    <div class="stock-list">
+      {% for book in low_stock %}<div class="stock-item"><span class="book-cover">▤</span><div class="stock-copy"><strong>{{ book.title }}</strong><small>{{ book.author }}</small></div><span class="stock-count {% if book.available_copies == 0 %}out{% endif %}">{{ book.available_copies }} left</span></div>{% else %}<div class="empty-note">All titles have healthy availability.</div>{% endfor %}
+    </div>
+    <a class="stock-link" href="{{ url_for('main.books') }}">Manage catalogue <span>→</span></a>
+  </section>
+</div>
+<div class="quick-actions"><div><strong>Quick actions</strong><span>Common tasks, one click away</span></div><a href="{{ url_for('main.book_new') }}"><span class="quick-icon lavender">＋</span><span><b>Add a book</b><small>Grow your catalogue</small></span><i>→</i></a><a href="{{ url_for('main.member_new') }}"><span class="quick-icon sky">♙</span><span><b>Register member</b><small>Create a member profile</small></span><i>→</i></a><a href="{{ url_for('main.reports') }}"><span class="quick-icon peach">▥</span><span><b>View reports</b><small>Review library activity</small></span><i>→</i></a></div>
+{% endblock %}
