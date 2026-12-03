@@ -1,0 +1,1 @@
+This folder stores explicitly submitted review metadata and consented training examples. Uploaded documents and chat contents are not saved on the server automatically. Do not commit or distribute feedback containing personal information.

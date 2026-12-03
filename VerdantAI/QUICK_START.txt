@@ -1,0 +1,29 @@
+VERDANT AI - QUICK START
+=======================
+
+1. Extract the ENTIRE ZIP. Do not run files directly from inside the ZIP.
+2. Open the VerdantAI folder containing app.py and requirements.txt.
+3. Double-click START_WINDOWS.bat.
+4. Wait for packages to install on the first run.
+5. Open http://127.0.0.1:5000 in Chrome or Edge.
+6. Keep the server window open while using the app.
+
+LOCAL MODE WORKS WITHOUT AN AI KEY.
+It classifies text and provides guided replies.
+For generated conversational answers, connect Ollama or OpenAI using README.md.
+
+MANUAL POWERSHELL COMMANDS (in the project folder):
+
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+
+Five specialists: Hospital, Student, Email priority, Resume roles, College.
+Try a card on the home page, review the draft, then send it.
+Open Insights to inspect or correct the label.
+Use Classifier lab to compare all five.
+
+This is an educational English NLP project with synthetic example data.
+Labels and model scores require review. Analysis does not verify external facts.
+
+Read README.md for full setup, optional AI, retraining, tests, and troubleshooting.

@@ -1,0 +1,425 @@
+{
+  "provenance": "Independently authored synthetic English examples for an educational demo. Not real records or a production benchmark.",
+  "examples": [
+    {
+      "domain": "hospital",
+      "label": "appointment",
+      "text": "Can the clinic arrange a specialist consultation next Friday?"
+    },
+    {
+      "domain": "hospital",
+      "label": "appointment",
+      "text": "I would like to move my booked doctor visit to another date."
+    },
+    {
+      "domain": "hospital",
+      "label": "appointment",
+      "text": "Who confirms an outpatient booking?"
+    },
+    {
+      "domain": "hospital",
+      "label": "billing",
+      "text": "The treatment invoice needs correction before I submit it to the insurer."
+    },
+    {
+      "domain": "hospital",
+      "label": "billing",
+      "text": "I paid the medical charges twice and need billing support."
+    },
+    {
+      "domain": "hospital",
+      "label": "billing",
+      "text": "Please explain the cashless insurance payment process."
+    },
+    {
+      "domain": "hospital",
+      "label": "reports",
+      "text": "Is my pathology test result ready to collect from the lab?"
+    },
+    {
+      "domain": "hospital",
+      "label": "reports",
+      "text": "I need the scanned diagnostic report from medical records."
+    },
+    {
+      "domain": "hospital",
+      "label": "reports",
+      "text": "The patient portal is missing my blood test results."
+    },
+    {
+      "domain": "hospital",
+      "label": "pharmacy",
+      "text": "Can the hospital pharmacist confirm stock for my prescription?"
+    },
+    {
+      "domain": "hospital",
+      "label": "pharmacy",
+      "text": "Where should I collect the prescribed medicine package?"
+    },
+    {
+      "domain": "hospital",
+      "label": "pharmacy",
+      "text": "The medicine counter has no tablets from my prescription in stock."
+    },
+    {
+      "domain": "hospital",
+      "label": "services",
+      "text": "Which hospital floor has the patient ward?"
+    },
+    {
+      "domain": "hospital",
+      "label": "services",
+      "text": "I would like to know when family can visit the hospital."
+    },
+    {
+      "domain": "hospital",
+      "label": "services",
+      "text": "Is wheelchair access available at the main hospital entrance?"
+    },
+    {
+      "domain": "hospital",
+      "label": "emergency",
+      "text": "A person collapsed and is unconscious; we need help now."
+    },
+    {
+      "domain": "hospital",
+      "label": "emergency",
+      "text": "There is severe bleeding and we need an ambulance immediately."
+    },
+    {
+      "domain": "hospital",
+      "label": "emergency",
+      "text": "Someone cannot breathe and needs urgent medical assistance."
+    },
+    {
+      "domain": "student",
+      "label": "study",
+      "text": "Explain how dynamic programming solves knapsack with an example."
+    },
+    {
+      "domain": "student",
+      "label": "study",
+      "text": "Teach me the difference between breadth first and depth first search."
+    },
+    {
+      "domain": "student",
+      "label": "study",
+      "text": "I need simple revision notes on computer networks."
+    },
+    {
+      "domain": "student",
+      "label": "assignment",
+      "text": "Our lab task requires a Python web project; help plan the implementation."
+    },
+    {
+      "domain": "student",
+      "label": "assignment",
+      "text": "I am stuck debugging code for my programming assignment."
+    },
+    {
+      "domain": "student",
+      "label": "assignment",
+      "text": "How should our software project team split its modules?"
+    },
+    {
+      "domain": "student",
+      "label": "exams",
+      "text": "The semester marks on my result sheet look incorrect."
+    },
+    {
+      "domain": "student",
+      "label": "exams",
+      "text": "Where do students request examination answer sheet revaluation?"
+    },
+    {
+      "domain": "student",
+      "label": "exams",
+      "text": "I cannot find the supplementary examination hall ticket."
+    },
+    {
+      "domain": "student",
+      "label": "attendance",
+      "text": "My faculty recorded an absence on a date when I attended class."
+    },
+    {
+      "domain": "student",
+      "label": "attendance",
+      "text": "How can I request lecture leave for a family event?"
+    },
+    {
+      "domain": "student",
+      "label": "attendance",
+      "text": "Who fixes the student attendance percentage in the portal?"
+    },
+    {
+      "domain": "student",
+      "label": "career",
+      "text": "As an engineering student how can I prepare for a development internship?"
+    },
+    {
+      "domain": "student",
+      "label": "career",
+      "text": "Help create a skills roadmap for my first software career."
+    },
+    {
+      "domain": "student",
+      "label": "career",
+      "text": "I want a portfolio learning plan before applying for internships."
+    },
+    {
+      "domain": "email",
+      "label": "critical",
+      "text": "Our production service stopped accepting customer orders; investigate now."
+    },
+    {
+      "domain": "email",
+      "label": "critical",
+      "text": "The server down alert is affecting all users and needs immediate escalation."
+    },
+    {
+      "domain": "email",
+      "label": "critical",
+      "text": "An ongoing data breach requires the incident response team."
+    },
+    {
+      "domain": "email",
+      "label": "high",
+      "text": "Please sign and send this form before 4 pm today."
+    },
+    {
+      "domain": "email",
+      "label": "high",
+      "text": "Urgent approval is required within three hours."
+    },
+    {
+      "domain": "email",
+      "label": "high",
+      "text": "Respond ASAP so we do not miss tomorrow's deadline."
+    },
+    {
+      "domain": "email",
+      "label": "normal",
+      "text": "Please share your comments on the routine project update."
+    },
+    {
+      "domain": "email",
+      "label": "normal",
+      "text": "Can we find time next week for a team meeting?"
+    },
+    {
+      "domain": "email",
+      "label": "normal",
+      "text": "Attached are the revised meeting notes for discussion."
+    },
+    {
+      "domain": "email",
+      "label": "low",
+      "text": "For your information, here is our optional monthly reading digest."
+    },
+    {
+      "domain": "email",
+      "label": "low",
+      "text": "This subscriber newsletter contains community stories."
+    },
+    {
+      "domain": "email",
+      "label": "low",
+      "text": "Enjoy this marketing catalog whenever you have time."
+    },
+    {
+      "domain": "email",
+      "label": "spam",
+      "text": "An unknown sender says I won a lottery and asks for my OTP."
+    },
+    {
+      "domain": "email",
+      "label": "spam",
+      "text": "Claim a guaranteed cash reward by sending your bank password."
+    },
+    {
+      "domain": "email",
+      "label": "spam",
+      "text": "A stranger offers a prize if I pay an advance processing fee."
+    },
+    {
+      "domain": "resume",
+      "label": "ml",
+      "text": "Candidate built PyTorch neural network models and NLP classification pipelines."
+    },
+    {
+      "domain": "resume",
+      "label": "ml",
+      "text": "Skills: scikit-learn, feature engineering, supervised model training."
+    },
+    {
+      "domain": "resume",
+      "label": "ml",
+      "text": "Portfolio includes deep learning computer vision and model evaluation."
+    },
+    {
+      "domain": "resume",
+      "label": "data",
+      "text": "Candidate used SQL and Power BI to make sales reporting dashboards."
+    },
+    {
+      "domain": "resume",
+      "label": "data",
+      "text": "Skills: Excel, pandas, exploratory analysis and data visualization."
+    },
+    {
+      "domain": "resume",
+      "label": "data",
+      "text": "Analyst portfolio contains Tableau reports and business intelligence metrics."
+    },
+    {
+      "domain": "resume",
+      "label": "backend",
+      "text": "Candidate built Flask REST APIs using PostgreSQL and Docker."
+    },
+    {
+      "domain": "resume",
+      "label": "backend",
+      "text": "Skills: server side Python services, Django and database migrations."
+    },
+    {
+      "domain": "resume",
+      "label": "backend",
+      "text": "Portfolio includes FastAPI microservices and API endpoint testing."
+    },
+    {
+      "domain": "resume",
+      "label": "frontend",
+      "text": "Candidate created accessible React components with TypeScript and CSS."
+    },
+    {
+      "domain": "resume",
+      "label": "frontend",
+      "text": "Skills: HTML, JavaScript and responsive user interface design."
+    },
+    {
+      "domain": "resume",
+      "label": "frontend",
+      "text": "Portfolio includes Vue client side pages and frontend layouts."
+    },
+    {
+      "domain": "resume",
+      "label": "security",
+      "text": "Candidate analyzed SIEM security alerts and practiced incident response."
+    },
+    {
+      "domain": "resume",
+      "label": "security",
+      "text": "Skills: Wireshark, Linux, authorized vulnerability testing."
+    },
+    {
+      "domain": "resume",
+      "label": "security",
+      "text": "Portfolio covers cybersecurity threat detection and digital forensics."
+    },
+    {
+      "domain": "resume",
+      "label": "fullstack",
+      "text": "Candidate built React interfaces with Flask REST APIs and a PostgreSQL database."
+    },
+    {
+      "domain": "resume",
+      "label": "fullstack",
+      "text": "Skills: frontend JavaScript components plus Django backend services and SQL."
+    },
+    {
+      "domain": "resume",
+      "label": "fullstack",
+      "text": "Portfolio shows a complete Node.js and React application with database storage."
+    },
+    {
+      "domain": "resume",
+      "label": "general",
+      "text": "Candidate is beginning college with no technical skills listed yet."
+    },
+    {
+      "domain": "resume",
+      "label": "general",
+      "text": "Profile: education, communication and teamwork, seeking a first opportunity."
+    },
+    {
+      "domain": "resume",
+      "label": "general",
+      "text": "I am an early career beginner still exploring technology areas."
+    },
+    {
+      "domain": "college",
+      "label": "admissions",
+      "text": "Where does this institute publish its BTech entrance eligibility criteria?"
+    },
+    {
+      "domain": "college",
+      "label": "admissions",
+      "text": "I need the undergraduate admission document checklist."
+    },
+    {
+      "domain": "college",
+      "label": "admissions",
+      "text": "How do applicants register for university entrance counseling?"
+    },
+    {
+      "domain": "college",
+      "label": "fees",
+      "text": "Where can I see this semester's tuition installment dates?"
+    },
+    {
+      "domain": "college",
+      "label": "fees",
+      "text": "The university scholarship office needs my financial aid application."
+    },
+    {
+      "domain": "college",
+      "label": "fees",
+      "text": "Please tell me where to find the official college fee breakdown."
+    },
+    {
+      "domain": "college",
+      "label": "courses",
+      "text": "Where does the department publish the degree curriculum and electives?"
+    },
+    {
+      "domain": "college",
+      "label": "courses",
+      "text": "I want to compare the IT program syllabus with CSE courses."
+    },
+    {
+      "domain": "college",
+      "label": "courses",
+      "text": "Which AI specializations are offered by this engineering college?"
+    },
+    {
+      "domain": "college",
+      "label": "placements",
+      "text": "Can the campus recruitment office share the program placement report?"
+    },
+    {
+      "domain": "college",
+      "label": "placements",
+      "text": "Where can students see the college recruiter internship schedule?"
+    },
+    {
+      "domain": "college",
+      "label": "placements",
+      "text": "I want to check the university campus placement eligibility."
+    },
+    {
+      "domain": "college",
+      "label": "campus",
+      "text": "Does the university campus offer library access and bus transport?"
+    },
+    {
+      "domain": "college",
+      "label": "campus",
+      "text": "Where can I ask about college hostel accommodation?"
+    },
+    {
+      "domain": "college",
+      "label": "campus",
+      "text": "How do students find campus dining and sports facilities?"
+    }
+  ]
+}
