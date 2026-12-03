@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose an item and watch a robot plan its warehouse pickup, house delivery and journey back to base.">
+  <title>CargoBot · Robot delivery planner</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3M9 3h6M1 11v5m22-5v5M9 16h6"/><circle cx="8.5" cy="11.5" r=".7"/><circle cx="15.5" cy="11.5" r=".7"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></symbol>
+      <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6zM7 7h10M10 4h4M1 11h3m16 0h3"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-3 10H6zM7 10l5-7 5 7M9 14v3m6-3v3"/></symbol>
+      <symbol id="i-health" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V3h8v3M12 10v7m-3.5-3.5h7"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v12h12V9M10 21v-7h4v7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 010-4h14M5 3v14M9 7h6m-6 4h6"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="4"/><circle cx="12" cy="14" r="3"/><path d="M10 6h4"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0116 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+      <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M9 6V2h6v4M9 18v4h6v-4M12 9v3l2 2"/></symbol>
+      <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M7 3h10l-1 12H8zM8 15l-2 6h12l-2-6M17 6h3v6h-3M7 3h10M12 18h.01"/></symbol>
+      <symbol id="i-kettle" viewBox="0 0 24 24"><path d="M7 8h10l2 12H5zM9 5h6m-3-3v3M17 8h4v8h-3M7 10L2 8l3 8"/></symbol>
+      <symbol id="i-airfryer" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="19" rx="5"/><path d="M5 11h14M10 16h4M10 7h4"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M7 3h10l-2 4 4 13H5L9 7zM9 7h6M9 14h6m-4-3v6"/></symbol>
+      <symbol id="i-fruit" viewBox="0 0 24 24"><path d="M12 8c-9-5-12 13 0 13 12 0 9-18 0-13zM12 8V4c0-2 3-2 4-2M11 5C8 5 6 3 6 2c4-1 5 1 5 3"/></symbol>
+      <symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 2h8v4l3 5v11H5V11l3-5zM8 6h8M5 11h14M9 15h6m-6 3h6"/></symbol>
+      <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M9 7V4h6v3l3 4v10H6V11zM12 4V2h7M10 14h4m-2-2v4"/></symbol>
+      <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 016 0v9a5 5 0 11-6 0zM12 7v11m5-9h3m-3 4h3"/></symbol>
+      <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l4 9H4zM12 12v8M7 21h10M17 12v4"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v12l-9 4-9-4zM3 7l9 4 9-4M12 11v12M8 5l9 4"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 15L16 4l4 4L9 19l-6 2zM14 6l4 4M5 15l4 4M16 4l2-2 4 4-2 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 119 11M3 3v7h7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 6v8m-4-4h8"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12l6 6-6 6M14 3l-4 18"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h10a4 4 0 010 8H7a3 3 0 000 6h10"/></symbol>
+    </defs>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CargoBot home"><span class="brand-mark"><svg class="icon"><use href="#i-robot"/></svg></span><span>Cargo<span class="brand-light">Bot</span></span><span class="brand-label">ROBOT DELIVERY</span></a>
+    <div class="header-actions"><span class="simulation-badge">Interactive simulation</span><button id="open-planner" class="button secondary"><svg class="icon"><use href="#i-code"/></svg> View STRIPS planner</button></div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading"><div><span class="eyebrow">WAREHOUSE → SOCIETY → BASE</span><h1>Your delivery, in motion.</h1><p>Choose an item. Follow your robot all the way home.</p></div><div class="robot-status"><span class="status-light"></span><div><strong id="robot-status">Robot ready</strong><span id="robot-substatus">Docked at charging base</span></div><span class="robot-name">R-01</span></div></div>
+    <div class="app-layout">
+      <aside class="order-panel card" aria-label="Place a delivery order">
+        <div class="panel-title"><h2>Place an order</h2><span class="number-tag">01</span></div>
+        <div class="section-label"><span class="step-number">1</span><h3>Choose a warehouse</h3></div>
+        <div id="categories" class="category-grid"></div>
+        <div class="section-label"><span class="step-number">2</span><h3>Pick your item</h3><span id="catalogue-count" class="muted small"></span></div>
+        <div id="products" class="product-list"></div>
+        <div class="section-label"><span class="step-number">3</span><h3>Delivery address</h3></div>
+        <label class="house-field" for="house-select"><svg class="icon"><use href="#i-pin"/></svg><select id="house-select" aria-label="Delivery house"></select></label>
+        <p class="field-note">Or select your house on the map.</p>
+        <div class="order-summary"><span>Pickup location</span><strong id="pickup-name">W1 · Electronics</strong></div>
+        <button id="order-button" class="button primary" disabled><svg class="icon"><use href="#i-robot"/></svg><span>Send robot</span></button>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <p class="order-note"><svg class="icon"><use href="#i-box"/></svg> One item per trip. The robot returns after delivery.</p>
+      </aside>
+      <section class="delivery-area" aria-label="Delivery visualization">
+        <div id="map-card" class="map-card card">
+          <div class="map-toolbar"><div><span class="live-label">LIVE MAP</span><strong>Warehouse district &amp; Greenfield Society</strong></div><div class="map-actions"><span id="map-state" class="map-state">Ready to dispatch</span><button id="zoom-map" class="icon-button" aria-label="Zoom map" aria-pressed="false" title="Zoom map to inspect buildings"><svg class="icon"><use href="#i-zoom"/></svg></button><button id="expand-map" class="icon-button" aria-label="Expand map" title="Expand map"><svg class="icon"><use href="#i-expand"/></svg></button></div></div>
+          <div class="map-viewport"><svg id="world-map" viewBox="0 0 1440 880" xmlns="http://www.w3.org/2000/svg" aria-label="Map of six warehouses, twenty houses, connecting roads and robot base"><title>Warehouse delivery map</title></svg><div id="map-loading" class="map-loading">Loading delivery map…</div></div>
+          <div class="map-footer"><div class="map-legend"><span><i class="legend-line warehouse"></i>To warehouse</span><span><i class="legend-line delivery"></i>To your house</span><span><i class="legend-line return"></i>Return to base</span></div><div class="map-count"><strong>6</strong> warehouses <span>·</span> <strong>20</strong> houses</div></div>
+        </div>
+        <div class="mission-card card">
+          <div class="mission-header"><div><span class="eyebrow" id="mission-label">ROBOT JOURNEY</span><h2 id="mission-title">Ready for your first delivery</h2><p id="mission-detail">The robot will pick up your item, deliver it, and return to base.</p></div><div class="playback-controls"><button id="play-pause" class="button secondary compact" disabled><svg class="icon"><use href="#i-pause"/></svg><span>Pause</span></button><label class="speed-control">Speed <select id="speed-select" aria-label="Animation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><button id="replay" class="icon-button" disabled aria-label="Replay delivery" title="Replay delivery"><svg class="icon"><use href="#i-replay"/></svg></button></div></div>
+          <div class="journey" id="journey">
+            <div class="journey-step" data-phase="warehouse"><span class="journey-icon"><svg class="icon"><use href="#i-route"/></svg></span><strong>Go to warehouse</strong><span>From charging base</span></div>
+            <div class="journey-step" data-phase="pickup"><span class="journey-icon"><svg class="icon"><use href="#i-box"/></svg></span><strong>Pick up item</strong><span>Load one package</span></div>
+            <div class="journey-step" data-phase="delivery"><span class="journey-icon"><svg class="icon"><use href="#i-robot"/></svg></span><strong>Travel to house</strong><span>Follow the road</span></div>
+            <div class="journey-step" data-phase="handoff"><span class="journey-icon"><svg class="icon"><use href="#i-check"/></svg></span><strong>Deliver order</strong><span>At your doorstep</span></div>
+            <div class="journey-step" data-phase="return"><span class="journey-icon"><svg class="icon"><use href="#i-home"/></svg></span><strong>Return to base</strong><span>Ready for next order</span></div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Robot journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <div class="mission-metrics"><span><svg class="icon"><use href="#i-route"/></svg><strong id="distance">—</strong> route distance</span><span><svg class="icon"><use href="#i-code"/></svg><strong id="action-count">—</strong> planned actions</span><span id="completion-status">Waiting for an order</span></div>
+        </div>
+        <details class="action-details card" id="action-details"><summary><span><svg class="icon"><use href="#i-code"/></svg>Current robot action <code id="current-operator">RobotAt(BASE)</code></span><span class="details-hint">Inspect state &amp; effects</span></summary><div id="current-action-content" class="action-content"><p>Place an order to inspect action preconditions, effects, and the live symbolic state.</p></div></details>
+      </section>
+    </div>
+    <footer class="page-footer"><span>STRIPS goal-stack planning <span class="footer-divider">/</span> Dijkstra road routing</span><span>Flask · One robot · One complete round trip</span></footer>
+  </main>
+  <dialog id="planner-dialog" aria-labelledby="planner-title">
+    <div class="dialog-header"><div><span class="eyebrow">UNDER THE HOOD</span><h2 id="planner-title">The STRIPS planner</h2></div><button id="close-planner" class="icon-button" aria-label="Close planner"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-content"><p class="planner-intro">The goal stack breaks your order into smaller goals. Each action runs only when its preconditions are true, then updates the state with its add and delete effects.</p>
+      <div class="operator-table-wrap"><table class="operator-table"><thead><tr><th>Operator</th><th>Preconditions</th><th>Add effects</th><th>Delete effects</th></tr></thead><tbody>
+        <tr><td>Move(A, B)</td><td>RobotAt(A)<br>Road(A, B)</td><td>RobotAt(B)</td><td>RobotAt(A)</td></tr>
+        <tr><td>Pick(item, W)</td><td>RobotAt(W)<br>ItemAt(item, W)<br>HandEmpty(robot)</td><td>Carrying(item)</td><td>ItemAt(item, W)<br>HandEmpty(robot)</td></tr>
+        <tr><td>Deliver(item, H)</td><td>Carrying(item)<br>RobotAt(H)<br>CustomerAt(H)</td><td>Delivered(item, H)<br>HandEmpty(robot)</td><td>Carrying(item)</td></tr>
+      </tbody></table></div>
+      <p class="formula">New state = (current state − delete effects) ∪ add effects</p>
+      <p class="planner-note">Dijkstra chooses the shortest road path for movement goals. STRIPS decides which goals and actions are required. This planner handles this one-item delivery domain.</p>
+      <div id="planner-output"><div class="planner-empty"><svg class="icon"><use href="#i-robot"/></svg><p>Send an order to see its goals, action sequence, and goal-stack trace.</p></div></div>
+    </div>
+  </dialog>
+  <div class="sr-only" id="screen-reader-status" aria-live="polite"></div>
+</body>
+</html>

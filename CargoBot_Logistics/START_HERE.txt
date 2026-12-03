@@ -1,0 +1,46 @@
+CARGOBOT - ROBOT LOGISTICS PLANNER
+================================
+
+WINDOWS - SIMPLE START
+1. Extract the complete ZIP into C:\CargoBot (or any folder).
+2. Open the extracted CargoBot_Logistics folder.
+   You should see app.py, requirements.txt and START_WINDOWS.bat together.
+3. Double-click START_WINDOWS.bat.
+4. The launcher creates an environment, installs Flask if necessary,
+   starts the app, and opens http://127.0.0.1:5000 in your browser.
+5. Keep the black command window open. Ctrl+C stops the server.
+
+VS CODE / POWERSHELL
+Open the CargoBot_Logistics folder in VS Code, then run:
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe app.py
+
+No PowerShell activation command is needed.
+Python 3.10 or newer is recommended, including Python 3.14.
+This project uses Flask and Python's standard library. No database,
+NumPy, scikit-learn, Node.js, API key, or external image service is needed.
+After initial package installation the app works offline.
+
+HOW TO USE
+Choose a category, select an item, choose H1-H20, and press Send robot.
+You can also choose a house directly on the map.
+Watch: base -> category warehouse -> pickup -> house -> delivery -> base.
+Pause/resume, change speed, replay, or view the actual STRIPS plan.
+One robot handles one item at a time. Start the next order after it returns.
+
+COMMON FIXES
+Cannot open app.py: open the folder that actually contains app.py.
+Cannot find requirements.txt: make sure the complete ZIP was extracted.
+Port 5000 is busy: close another Flask app, or in PowerShell run:
+    $env:PORT = "5001"
+    .\.venv\Scripts\python.exe app.py
+Then visit http://127.0.0.1:5001.
+Browser did not open: manually visit the address printed in the terminal.
+
+RUN CHECKS
+    .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+This is an educational delivery simulation. Products, warehouses, roads
+and the society are fictional. The moving robot is a browser visualization
+of the plan generated and validated by the Python planner.
