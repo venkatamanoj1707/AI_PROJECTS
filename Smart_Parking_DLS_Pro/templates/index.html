@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ParkAI • Smart Parking Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">P</div>
+    <div><b>PARK<span>AI</span></b><small>SMART MOBILITY OS</small></div>
+  </div>
+  <div class="live"><i></i> LIVE SYSTEM</div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+    <button class="profile">MK</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AUTONOMOUS PARKING INTELLIGENCE</div>
+      <h1>Parking command<br><span>center.</span></h1>
+      <p>Real-time capacity intelligence with <strong>Depth-Limited Search</strong> for bounded intelligent slot discovery.</p>
+    </div>
+    <div class="hero-orb">
+      <div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-core">DLS</div>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card"><div class="stat-label">TOTAL CAPACITY</div><div class="stat-value" id="total">--</div><div class="stat-sub">parking positions</div></div>
+    <div class="stat-card accent"><div class="stat-label">OCCUPIED</div><div class="stat-value" id="occupied">--</div><div class="stat-sub"><span id="occupancy">--</span>% utilization</div></div>
+    <div class="stat-card"><div class="stat-label">AVAILABLE</div><div class="stat-value" id="available">--</div><div class="stat-sub">ready for assignment</div></div>
+    <div class="stat-card"><div class="stat-label">SYSTEM STATUS</div><div class="status-pill" id="status">SYNCING</div><div class="stat-sub">threshold intelligence</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><div><span class="kicker">LIVE OCCUPANCY</span><h2>Capacity intelligence</h2></div><span class="pulse">● LIVE</span></div>
+      <div class="meter-wrap">
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="meter-row"><span>0%</span><strong id="meterText">0%</span><span>100%</span></div>
+      </div>
+      <div class="thresholds">
+        <div><b>75%</b><span>Warning</span></div>
+        <div><b>90%</b><span>Critical</span></div>
+        <div><b>100%</b><span>Full</span></div>
+      </div>
+      <div class="alert-box" id="alertBox"><span>✓</span><div><b>System nominal</b><small>Capacity is within the safe operating range.</small></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><span class="kicker">DLS ENGINE</span><h2>Intelligent slot finder</h2></div><span class="algorithm">DFS + LIMIT</span></div>
+      <div class="form-grid">
+        <label>START NODE<select id="start"><option>ENTRANCE</option><option>F1-A</option><option>F1-B</option><option>F2-A</option><option>F2-B</option></select></label>
+        <label>SEARCH DEPTH<input id="depth" type="number" min="0" max="20" value="3"></label>
+        <label>PREFERENCE<select id="preference"><option value="any">Any available</option><option value="normal">Normal</option><option value="reserved">Reserved</option><option value="charging">EV Charging</option></select></label>
+      </div>
+      <button class="primary" onclick="runDLS()"><span>⌁</span> FIND BEST SLOT WITH DLS</button>
+      <div class="result" id="dlsResult"><div class="result-empty">Run the bounded search to discover a parking slot.</div></div>
+    </div>
+  </section>
+
+  <section class="panel visualization">
+    <div class="panel-head"><div><span class="kicker">DIGITAL TWIN</span><h2>3D parking structure</h2></div><div class="legend"><span><i class="dot free"></i>Available</span><span><i class="dot busy"></i>Occupied</span></div></div>
+    <div id="threeScene"></div>
+    <div class="floor-labels"><span>ROOF / LEVEL 3</span><span>LEVEL 2</span><span>LEVEL 1</span><span>GROUND / ENTRANCE</span></div>
+  </section>
+
+  <section class="grid-2 lower">
+    <div class="panel">
+      <div class="panel-head"><div><span class="kicker">SLOT MATRIX</span><h2>Live parking bays</h2></div><button class="ghost" onclick="simulate()">＋ SIMULATE VEHICLE</button></div>
+      <div id="slots" class="slot-grid"></div>
+      <div class="tip">Click any bay to toggle occupied / available. Reserved and EV bays are protected visually.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div><span class="kicker">TELEMETRY</span><h2>Occupancy history</h2></div><span class="tiny">LAST 20 EVENTS</span></div>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
