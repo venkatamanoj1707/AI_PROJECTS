@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest Glass Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="forest-bg">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="mist"></div>
+    <div class="trees" aria-hidden="true">
+      <span>♠</span><span>♠</span><span>♠</span><span>♠</span><span>♠</span>
+      <span>♠</span><span>♠</span><span>♠</span><span>♠</span><span>♠</span>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="homeBtn" title="Home">⌂</button>
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>FOREST<span>GLASS</span></span>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="Toggle sound">♪</button>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">3D • GLASS • ARCADE</div>
+        <h1>TIC <span>TAC</span> TOE</h1>
+        <p>A polished forest arena. Choose your opponent and make your move.</p>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card glass" data-mode="friend">
+          <div class="mode-icon">♟♟</div>
+          <div>
+            <h2>Play with Friends</h2>
+            <p>Two players • same screen</p>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="mode-card glass" data-mode="ai">
+          <div class="mode-icon">♟✦</div>
+          <div>
+            <h2>Play with AI</h2>
+            <p>Challenge the forest intelligence</p>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+      <div class="mini-stats glass">
+        <div><strong id="homeWins">0</strong><span>WINS</span></div>
+        <div><strong id="homeDraws">0</strong><span>DRAWS</span></div>
+        <div><strong id="homeLosses">0</strong><span>LOSSES</span></div>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="screen">
+      <div class="panel glass">
+        <button class="back-btn" id="setupBack">← Back</button>
+        <div class="eyebrow">GAME SETUP</div>
+        <h2 id="setupTitle">Choose your side</h2>
+
+        <div id="aiSetup">
+          <div class="choice-title">You play as</div>
+          <div class="side-grid">
+            <button class="side-choice selected" data-side="X"><span class="piece-x">X</span><b>X</b><small>First move</small></button>
+            <button class="side-choice" data-side="O"><span class="piece-o">O</span><b>O</b><small>Second move</small></button>
+          </div>
+
+          <div class="choice-title">Difficulty</div>
+          <div class="difficulty-grid">
+            <button class="difficulty selected" data-difficulty="easy">Easy</button>
+            <button class="difficulty" data-difficulty="medium">Medium</button>
+            <button class="difficulty" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <div id="friendSetup" class="friend-note">
+          <div class="big-friends">X <span>VS</span> O</div>
+          <p>Pass the device between turns and battle for the forest crown.</p>
+        </div>
+
+        <button class="primary-btn" id="startBtn">START GAME <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <div>
+          <div class="eyebrow" id="gameModeLabel">FRIEND MODE</div>
+          <h2>Forest Arena</h2>
+        </div>
+        <button class="small-btn" id="restartBtn">↻ Restart</button>
+      </div>
+
+      <div class="players">
+        <div class="player-card glass active" id="playerX">
+          <span class="player-piece piece-x">X</span>
+          <div><b id="xName">Player X</b><small id="xScore">0 points</small></div>
+        </div>
+        <div class="versus">VS</div>
+        <div class="player-card glass" id="playerO">
+          <span class="player-piece piece-o">O</span>
+          <div><b id="oName">Player O</b><small id="oScore">0 points</small></div>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-shadow"></div>
+        <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+      </div>
+
+      <div class="turn-pill glass" id="turnPill"><span class="pulse"></span><span id="turnText">X's turn</span></div>
+
+      <div class="game-actions">
+        <button class="secondary-btn" id="gameHomeBtn">⌂ Menu</button>
+        <button class="primary-btn compact" id="gameRestartBtn">↻ New Round</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal">
+    <div class="result-card glass">
+      <div id="resultIcon" class="result-icon">✦</div>
+      <div class="eyebrow">ROUND COMPLETE</div>
+      <h2 id="resultTitle">X Wins!</h2>
+      <p id="resultMessage">A perfect strike through the forest.</p>
+      <div class="result-actions">
+        <button class="secondary-btn" id="resultMenu">Menu</button>
+        <button class="primary-btn" id="nextRound">Play Again →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
